@@ -78,7 +78,7 @@ export default function CvAnalyzerPage() {
     try {
       // 1) Upload
       const uploadResponse = await fetch(
-        `https://rag-rag-v16-010-production-1b78.up.railway.app/api/v1/data/upload/${projectId}`,
+        `http://127.0.0.1:5000/api/v1/data/upload/${projectId}`,
         {
           method: "POST",
           headers: { accept: "application/json" },
@@ -95,7 +95,7 @@ export default function CvAnalyzerPage() {
 
       // 2) Process
       const processResponse = await fetch(
-        `https://rag-rag-v16-010-production-1b78.up.railway.app/api/v1/data/process/${projectId}`,
+        `http://127.0.0.1:5000/api/v1/data/process/${projectId}`,
         {
           method: "POST",
           headers: {
@@ -136,7 +136,7 @@ export default function CvAnalyzerPage() {
       setError(null);
 
       const response = await fetch(
-        `https://rag-rag-v16-010-production-1b78.up.railway.app/api/v1/nlp/index/run_all/${projectId}`,
+        `http://127.0.0.1:5000/api/v1/nlp/index/run_all/${projectId}`,
         {
           method: "POST",
           headers: {
@@ -226,7 +226,11 @@ export default function CvAnalyzerPage() {
             >
               <div
                 {...getRootProps()}
-                className={`w-full max-w-xl mx-auto p-12 border-2 border-dashed rounded-3xl cursor-pointer transition-all duration-300 relative overflow-hidden group ${ isDragActive ? "border-primary bg-primary/10 scale-105" : "border-primary/30 hover:border-primary/60 hover:bg-primary/5 hover:shadow-[0_0_30px_rgba(var(--primary),0.1)]" }`}
+                className={`w-full max-w-xl mx-auto p-12 border-2 border-dashed rounded-3xl cursor-pointer transition-all duration-300 relative overflow-hidden group ${
+                  isDragActive
+                    ? "border-primary bg-primary/10 scale-105"
+                    : "border-primary/30 hover:border-primary/60 hover:bg-primary/5 hover:shadow-[0_0_30px_rgba(var(--primary),0.1)]"
+                }`}
                 style={{ transform: "translateZ(30px)" }} // 3D Pop inside the card
               >
                 <input {...getInputProps()} />

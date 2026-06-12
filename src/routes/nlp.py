@@ -215,6 +215,9 @@ async def retun_skills(request:Request,project_id:str):
     chunk_model=ChunkModel(db_client=request.app.db_client)
     chunk_data = await chunk_model.get_chunk(asset_record.id)
     
+    if not chunk_data or not chunk_data.skills:
+        return []
+    
     clean_skills = nlp_controller.split_commas(nlp_controller.extract_skills(chunk_data.skills))
     
     return clean_skills
@@ -296,6 +299,9 @@ async def retun_gap_skills(request:Request,project_id:str):
     chunk_model=ChunkModel(db_client=request.app.db_client)
     chunk_data = await chunk_model.get_chunk(asset_record.id)
     
+    if not chunk_data or not chunk_data.gap_skills:
+        return []
+    
     clean_skills = nlp_controller.split_commas(nlp_controller.extract_skills(chunk_data.gap_skills))
     
     return clean_skills
@@ -371,7 +377,31 @@ async def retun_learning_recommendtion(request:Request,project_id:str):
     chunk_model=ChunkModel(db_client=request.app.db_client)
     chunk_data = await chunk_model.get_chunk(asset_record.id)
     
-    return chunk_data.learning_recommendtion
+    data = chunk_data.learning_recommendtion if chunk_data else None
+    
+    if not data:
+        return {}
+    
+    # If stored as raw string (old data), try to parse it
+    if isinstance(data, str):
+        try:
+            import json, re
+            # Remove markdown fences if present
+            cleaned = data.replace("```json", "").replace("```", "").strip()
+            # Try to extract JSON object
+            start = cleaned.find('{')
+            if start != -1:
+                depth = 0
+                for i in range(start, len(cleaned)):
+                    if cleaned[i] == '{': depth += 1
+                    elif cleaned[i] == '}': depth -= 1
+                    if depth == 0:
+                        return json.loads(cleaned[start:i+1])
+            return json.loads(cleaned)
+        except Exception:
+            return {}
+    
+    return data
 
 
 

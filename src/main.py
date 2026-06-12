@@ -1,7 +1,7 @@
 import asyncio
 import logging
 from fastapi import FastAPI
-from routes import base,data,nlp,auth, interview, email_ingestion
+from routes import base,data,nlp,auth, interview, email_ingestion,inter
 from services.gmail_ingestion_service import GmailIngestionService
 
 logger = logging.getLogger(__name__)
@@ -80,6 +80,7 @@ app.include_router(base.base_router)
 app.include_router(data.data_router)
 app.include_router(nlp.nlp_router)
 app.include_router(auth.auth_router)
+app.include_router(inter.interview_router1)
 app.include_router(interview.interview_router)
 app.include_router(email_ingestion.email_ingestion_router)
 

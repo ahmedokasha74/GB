@@ -11,8 +11,7 @@ import {
   Target, 
   Zap, 
   BookOpen,
-  Cpu,
-  Bot
+  Cpu
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -23,7 +22,7 @@ const routes = [
   { name: "Skill Gap Detector", path: "/skill-gap", icon: Target },
   { name: "Resume Optimizer", path: "/resume-optimizer", icon: Zap },
   { name: "Learning & Projects", path: "/learning", icon: BookOpen },
-  { name: "AI Interview", path: "/interview", icon: Bot },
+  { name: "AI Interview", path: "/agent_board", icon: Cpu },
 ];
 
 export default function Sidebar() {

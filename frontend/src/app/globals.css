@@ -114,3 +114,25 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--primary);
 }
+
+/* ═══════ Landing Page Overrides ═══════ */
+body.landing-page {
+  overflow: hidden; /* landing-wrapper handles its own scroll */
+}
+
+.landing-wrapper {
+  position: fixed;
+  inset: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  z-index: 40;
+  background-color: var(--background);
+}
+
+/* Gradient text animation */
+@keyframes gradient-shift {
+  0% { background-position: 0% center; }
+  50% { background-position: 200% center; }
+  100% { background-position: 0% center; }
+}

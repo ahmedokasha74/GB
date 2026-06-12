@@ -48,7 +48,28 @@ class EmailService:
         self.smtp_password = smtp_password
         self.from_address = from_address
 
-        logger.info("EmailService initialized: host=%s, port=%s", smtp_host, smtp_port)
+        logger.info(
+            "EmailService initialized: host=%s, port=%s, username=%s, from=%s",
+            smtp_host, smtp_port, smtp_username, from_address,
+        )
+
+    def test_connection(self) -> bool:
+        """Test SMTP connection and authentication. Returns True if successful."""
+        try:
+            import ssl
+            context = ssl.create_default_context()
+            with smtplib.SMTP(self.smtp_host, self.smtp_port, timeout=10) as smtp:
+                smtp.starttls(context=context)
+                if self.smtp_username and self.smtp_password:
+                    smtp.login(self.smtp_username, self.smtp_password)
+                logger.info("SMTP connection test PASSED: host=%s, user=%s", self.smtp_host, self.smtp_username)
+                return True
+        except smtplib.SMTPAuthenticationError as e:
+            logger.error("SMTP connection test FAILED (auth error): %s", e)
+            return False
+        except Exception as e:
+            logger.error("SMTP connection test FAILED: %s", e)
+            return False
 
     def send(
         self,

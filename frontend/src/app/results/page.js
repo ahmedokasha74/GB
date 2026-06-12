@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { Check, X, AlertTriangle, BookOpen, Download, ChevronRight, Loader2 } from "lucide-react";
 import Link from "next/link";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL;
+const API_BASE = "https://rag-rag-v16-010-production-1b78.up.railway.app";
 
 export default function ResultsPage() {
   const [skills, setSkills] = useState(null);

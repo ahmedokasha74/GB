@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL;
+const API_BASE = "http://127.0.0.1:5000";
 
 // مكون فرعي لإضافة تأثير 3D حقيقي ومستقل
 const TiltCard = ({ children, delay = 0, tiltForce = 15 }) => {

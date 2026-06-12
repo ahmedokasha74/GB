@@ -271,7 +271,11 @@ class NLPController(BaseController):
         """)
 
         response_learning_recommendtion = self._call_llm_for_json(prompt_3)
-        return response_learning_recommendtion
+        try:
+            return self.parse_llm_json(response_learning_recommendtion)
+        except (json.JSONDecodeError, ValueError) as e:
+            logger.error(f"Failed to parse learning recommendations: {e}")
+            return {}
 
     def ats_score(self,asset_record,jd_text=None):
         prompt =f"""

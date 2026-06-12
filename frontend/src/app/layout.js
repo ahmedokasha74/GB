@@ -1,6 +1,6 @@
 import { Geist, Geist_Mono } from "next/font/google";
-import Sidebar from "@/components/Sidebar";
 import { ThemeProvider } from "@/components/theme-provider";
+import LayoutShell from "@/components/LayoutShell";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -14,8 +14,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "CareerAI - Engine",
-  description: "Enterprise-Grade AI Career Optimization Platform",
+  title: "AI Career Coach — Enterprise AI Career Optimization",
+  description: "Your intelligent career companion for resume optimization, skill development, job matching, and AI-powered interview preparation.",
 };
 
 export default function RootLayout({ children }) {
@@ -33,14 +33,9 @@ export default function RootLayout({ children }) {
           storageKey="career-ai-theme"
           disableTransitionOnChange={false}
         >
-          <Sidebar className="hidden md:flex w-64 flex-col bg-card" />
-
-          {/* Main Content Area */}
-          <main className="flex-1 overflow-y-auto w-full md:pl-64 pb-20 md:pb-0">
-            <div className="container mx-auto p-4 md:p-8">
-              {children}
-            </div>
-          </main>
+          <LayoutShell>
+            {children}
+          </LayoutShell>
         </ThemeProvider>
       </body>
     </html>

@@ -8,7 +8,7 @@ class DataChunk(BaseModel):
     chunk_metadata: dict
     skills:List[str]=None
     gap_skills:List[str]=None
-    learning_recommendtion:str=None
+    learning_recommendtion:Any=None
     ats_score:int = None
     answer_recommendetions : List[Dict[str, Any]] = None
     chunk_order: int = Field(..., gt=0)
